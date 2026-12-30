@@ -22,7 +22,7 @@
     "nav.donate": "Donate",
     "nav.download": "Free Download",
 
-    "hero.pill": "v1.3.0 · Native macOS · Apple Silicon &amp; Intel",
+    "hero.pill": "v1.3.1 · Native macOS · Apple Silicon &amp; Intel",
     "hero.title": 'Hold <kbd class="kbd-hero">⌥</kbd>,<br />\n        <span class="gradient-text">talk to type</span>',
     "hero.lead": "VoiceInput lives in your menu bar. In any editor, terminal or chat box, hold Right Option and speak — release, and the text appears at your cursor.",
     "hero.download": "Download for macOS",
@@ -163,7 +163,7 @@
     "faq.title": "FAQ",
     "faq.q1": "Nothing happens when I hold Right Option?",
     "faq.q1p1": "Usually Accessibility access isn't turned on, or the app hasn't been restarted since:",
-    "faq.q1l1": "Open System Settings → Privacy &amp; Security → Accessibility and make sure VoiceInput is switched on",
+    "faq.q1l1": "Open System Settings → Privacy &amp; Security → Accessibility (on macOS 27 and later: System &amp; App Protection Override, then choose “Control Your Entire Mac and All Apps”) and make sure VoiceInput is switched on",
     "faq.q1l2": "Click the mic icon in the menu bar → Quit VoiceInput, then open it again",
     "faq.q1p2": "Make sure you press the Option (⌥) key on the <b>right side</b> of the keyboard — the left one doesn't count. While recording, the mic icon in the menu bar turns red.",
     "faq.q2": "Seeing “Siri and Dictation are disabled” or “Turn on Dictation first”?",
@@ -205,7 +205,7 @@
     "faq.q9p2": "Don't want that? Click the mic icon in the menu bar, then click Launch at Login so the checkmark disappears.",
     "faq.q10": "How do I update to a new version?",
     "faq.q10p1": "VoiceInput checks for updates automatically. When one is available, click the mic icon in the menu bar and choose “Update to v…” at the top — it downloads, installs and relaunches by itself, no dragging needed.",
-    "faq.q10p2": "After updating, turn VoiceInput's switch back on in System Settings → Privacy &amp; Security → Accessibility. You can also choose Check for Updates… in the menu at any time.",
+    "faq.q10p2": "After updating, turn VoiceInput's switch back on in System Settings → Privacy &amp; Security → Accessibility (System &amp; App Protection Override on macOS 27 and later). You can also choose Check for Updates… in the menu at any time.",
     "faq.q11": "Is it free? Do I need an account?",
     "faq.q11p1": "Completely free. No sign-up, no keys to enter. Speech recognition uses what's built into macOS.",
 

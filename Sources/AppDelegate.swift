@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self.hotkey.stop()
             self.hotkey.start()
             if trusted {
-                self.showNotice(L("辅助功能已授权", "Accessibility granted"), L("现在可以按住右 Option 说话了", "You can now hold Right Option to speak"))
+                self.showNotice(L("\(Permissions.accessibilityName)已授权", "\(Permissions.accessibilityName) granted"), L("现在可以按住右 Option 说话了", "You can now hold Right Option to speak"))
             }
         }
     }
@@ -144,7 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         guard Permissions.accessibilityGranted else {
             Permissions.promptAccessibility()
-            showNotice(L("需要辅助功能权限", "Accessibility access needed"), L("请在系统设置中授权，否则无法监听快捷键和输入文字", "Grant access in System Settings; otherwise the hotkey and text input won't work"))
+            showNotice(L("需要\(Permissions.accessibilityName)权限", "\(Permissions.accessibilityName) access needed"), L("\(Permissions.accessibilityGrantHint)，否则无法监听快捷键和输入文字", "\(Permissions.accessibilityGrantHint); otherwise the hotkey and text input won't work"))
             return
         }
 
@@ -360,7 +360,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Permissions.speechGranted ? nil
                 : missingPermissionItem(L("语音识别：未授权", "Speech Recognition: not allowed"), action: #selector(openSpeechSettings)),
             Permissions.accessibilityGranted ? nil
-                : missingPermissionItem(L("辅助功能：未授权", "Accessibility: not allowed"), action: #selector(openAccessibilitySettings)),
+                : missingPermissionItem(L("\(Permissions.accessibilityName)：未授权", "\(Permissions.accessibilityName): not allowed"), action: #selector(openAccessibilitySettings)),
             Permissions.dictationEnabled ? nil
                 : missingPermissionItem(L("听写：未开启", "Dictation: off"), action: #selector(openDictationSettings)),
         ].compactMap { $0 }
@@ -575,7 +575,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func pasteFromHistory(_ entry: ClipboardEntry, delay: TimeInterval) {
         clipboardHistory.restore(entry)
         guard Permissions.accessibilityGranted else {
-            showNotice(L("已复制到剪贴板", "Copied to clipboard"), L("授权辅助功能后可以直接粘贴，现在请按 ⌘V", "Grant Accessibility to paste directly. For now, press ⌘V."))
+            showNotice(L("已复制到剪贴板", "Copied to clipboard"), L("授权\(Permissions.accessibilityName)后可以直接粘贴，现在请按 ⌘V", "Grant \(Permissions.accessibilityName) to paste directly. For now, press ⌘V."))
             return
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
@@ -741,7 +741,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
             Permissions.openAccessibilitySettings()
-            self?.showNotice(L("打开 VoiceInput 的开关", "Turn on the switch for VoiceInput"), L("列表里没有的话，点下方「+」从「应用程序」添加 VoiceInput", "If it isn't listed, click \"+\" below and add VoiceInput from Applications"),
+            self?.showNotice(L("打开 VoiceInput 的开关", "Turn on the switch for VoiceInput"), L("\(Permissions.accessibilityGrantHint)。列表里没有的话，点下方「+」从「应用程序」添加 VoiceInput", "\(Permissions.accessibilityGrantHint). If it isn't listed, click \"+\" below and add VoiceInput from Applications"),
                             duration: 10)
         }
     }
