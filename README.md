@@ -188,15 +188,18 @@ tools/
 `package.sh` 会生成：
 
 - `dist/VoiceInput-1.3.0.dmg`：App + Applications 快捷方式 + 中文安装说明
+- `dist/VoiceInput.dmg`：同一个 DMG 的固定文件名副本，网站下载和 App 内更新用的就是它
 - `dist/VoiceInput-1.3.0.zip`：只含 App，适合直接传文件
 
 ### 发版
 
 App 通过 GitHub Releases 检查更新，只认 `v1.2.0` 这种格式的标签。每次发版：
 
-1. 改 `Resources/Info.plist`：`CFBundleShortVersionString` 改成新版本号，`CFBundleVersion`（构建号）加 1
-2. `./package.sh` 生成 `dist/VoiceInput-<版本>.dmg`
-3. 在 GitHub 新建发布，标签 `v<版本>`，上传安装包并**改名为 `VoiceInput.dmg`**，标记为 Latest
+1. 改 `Resources/Info.plist`：`CFBundleShortVersionString` 改成新版本号，`CFBundleVersion`（构建号）加 1，提交并推送到 main
+2. 在 GitHub 的 Actions 页面选「Release macOS app」→「Run workflow」，可以填发布说明（留空按提交记录自动生成），或勾选只建草稿
+3. CI 在 macOS 上运行 `./package.sh`，创建标签 `v<版本>` 的发布并标记为 Latest，上传 `VoiceInput.dmg`、`VoiceInput-<版本>.dmg` 和 `.zip`；标签已存在时直接失败
+
+也可以在本地手动发：`./package.sh` 会额外生成固定文件名的 `dist/VoiceInput.dmg`，发布时必须上传这个文件。
 
 网站的下载链接是 `releases/latest/download/VoiceInput.dmg`，会自动指向最新发布里的同名文件，发版后不用改网站。
 

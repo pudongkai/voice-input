@@ -28,6 +28,8 @@ hdiutil create \
     -ov \
     -format UDZO \
     "$DMG" >/dev/null
+# 固定文件名的副本：网站下载链接和 App 内更新都按这个名字找安装包
+cp "$DMG" "${DIST}/${APP_NAME}.dmg"
 
 echo "==> Creating ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
@@ -35,6 +37,7 @@ ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 echo
 echo "Done:"
 echo "  $DMG"
+echo "  ${DIST}/${APP_NAME}.dmg"
 echo "  $ZIP"
 echo
 shasum -a 256 "$DMG" "$ZIP"

@@ -1,0 +1,73 @@
+# 手动触发：打包客户端并发布到 GitHub Releases
+# 版本号取自 Resources/Info.plist，标签为 v<版本>；标签已存在时直接失败，避免覆盖已发布的版本
+name: Release macOS app
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "发布说明（留空则按提交记录自动生成）"
+        required: false
+        type: string
+      draft:
+        description: "只创建草稿，不公开发布"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check tag does not exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::$TAG 已存在，请先在 Resources/Info.plist 里提升版本号"
+            exit 1
+          fi
+
+      - name: Package
+        run: ./package.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceInput-${{ steps.version.outputs.version }}
+          path: dist/*
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          NOTES: ${{ inputs.notes }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          args=(--target "$GITHUB_SHA" --title "$TAG")
+          if [[ -n "$NOTES" ]]; then args+=(--notes "$NOTES"); else args+=(--generate-notes); fi
+          if [[ "$DRAFT" == "true" ]]; then args+=(--draft); else args+=(--latest); fi
+          # VoiceInput.dmg 是网站下载链接和 App 内更新检查共同依赖的固定文件名
+          gh release create "$TAG" "${args[@]}" \
+            dist/VoiceInput.dmg \
+            "dist/VoiceInput-$VERSION.dmg" \
+            "dist/VoiceInput-$VERSION.zip"
